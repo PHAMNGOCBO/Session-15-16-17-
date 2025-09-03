@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Bài tập mảng – HTML & JavaScript</title>
+</head>
+<body>
+
+  <h1>Luyện tập khai báo mảng và thao tác thông dụng (JS thuần)</h1>
+  <p class="muted">Nhập mảng bằng số nguyên, phân tách bởi dấu phẩy hoặc khoảng trắng. Ví dụ: <code>3, 7, 12, -5, 0</code>.</p>
+
+  <section id="b1">
+    <h2>Bài 1 — In các số nguyên ≥ 10 trong mảng 10 phần tử</h2>
+    <div class="row">
+      <input id="b1_arr" type="text" placeholder="Nhập đúng 10 số nguyên..." />
+      <button onclick="b1()">Thực hiện</button>
+    </div>
+    <small class="hint">Yêu cầu: đúng 10 phần tử. Kết quả: các phần tử ≥ 10.</small>
+    <div class="out" id="b1_out"></div>
+  </section>
+
+  <section id="b2">
+    <h2>Bài 2 — Tìm số lớn nhất và vị trí trong mảng 10 phần tử khác nhau</h2>
+    <div class="row">
+      <input id="b2_arr" type="text" placeholder="Nhập đúng 10 số nguyên, tất cả khác nhau..." />
+      <button onclick="b2()">Thực hiện</button>
+    </div>
+    <small class="hint">Kết quả: số lớn nhất, vị trí (1-based) và chỉ số (0-based).</small>
+    <div class="out" id="b2_out"></div>
+  </section>
+
+  <section id="b3">
+    <h2>Bài 3 — In các phần tử bằng giá trị trung bình của mảng</h2>
+    <div class="row">
+      <input id="b3_arr" type="text" placeholder="Nhập mảng số nguyên bất kỳ..." />
+      <button onclick="b3()">Thực hiện</button>
+    </div>
+    <small class="hint">Trung bình = tổng / số phần tử. Chỉ in các phần tử đúng bằng giá trị trung bình.</small>
+    <div class="out" id="b3_out"></div>
+  </section>
+
+  <section id="b4">
+    <h2>Bài 4 — In các phần tử lớn hơn phần tử đứng liền trước</h2>
+    <div class="row">
+      <input id="b4_arr" type="text" placeholder="Nhập mảng số nguyên..." />
+      <button onclick="b4()">Thực hiện</button>
+    </div>
+    <small class="hint">So sánh a[i] với a[i-1] cho i ≥ 1.</small>
+    <div class="out" id="b4_out"></div>
+  </section>
+
+  <section id="b5">
+    <h2>Bài 5 — Sắp xếp mảng theo thứ tự tăng dần</h2>
+    <div class="row">
+      <input id="b5_arr" type="text" placeholder="Nhập mảng số nguyên..." />
+      <button onclick="b5()">Sắp xếp</button>
+    </div>
+    <small class="hint">Dùng thuật toán sắp xếp số (so sánh a - b).</small>
+    <div class="out" id="b5_out"></div>
+  </section>
+
+  <section id="b6">
+    <h2>Bài 6 — Kiểm tra số nguyên có tồn tại trong mảng</h2>
+    <div class="row">
+      <input id="b6_arr" type="text" placeholder="Nhập mảng số nguyên..." />
+    </div>
+    <div class="row">
+      <input id="b6_x" type="number" placeholder="Nhập số nguyên cần tìm..." />
+      <button onclick="b6()">Kiểm tra</button>
+    </div>
+    <small class="hint">Hiển thị Có/Không. (Kèm các vị trí nếu có.)</small>
+    <div class="out" id="b6_out"></div>
+  </section>
+
+  <section id="b7">
+    <h2>Bài 7 — Xóa phần tử có giá trị bằng số nhập vào (nếu có)</h2>
+    <div class="row">
+      <input id="b7_arr" type="text" placeholder="Nhập mảng số nguyên..." />
+    </div>
+    <div class="row">
+      <input id="b7_x" type="number" placeholder="Nhập số nguyên cần xóa..." />
+      <button onclick="b7()">Xóa</button>
+    </div>
+    <small class="hint">Xóa tất cả phần tử bằng số cần xóa (nếu nhiều hơn một).</small>
+    <div class="out" id="b7_out"></div>
+  </section>
+
+  <section id="b8">
+    <h2>Bài 8 — Chèn số vào mảng (kích thước ban đầu 20, tối đa 30)</h2>
+    <div class="row">
+      <button onclick="b8_init()">Khởi tạo mảng 20 phần tử</button>
+      <span id="b8_status" class="muted"></span>
+    </div>
+    <div class="row">
+      <input id="b8_x" type="number" placeholder="Nhập số nguyên cần chèn..." />
+      <input id="b8_pos" type="number" placeholder="Vị trí chèn (0-based, tùy chọn)" />
+      <button onclick="b8_insert()">Chèn</button>
+    </div>
+    <small class="hint">
+      Nếu không nhập vị trí, mặc định chèn vào cuối mảng. Dung lượng tối đa 30 phần tử.
+      (Nếu bạn muốn chèn để vẫn giữ thứ tự tăng dần, mình có thể chỉnh theo yêu cầu.)
+    </small>
+    <div class="out" id="b8_out"></div>
+  </section>
+
+  <script>
+    // ====== Bài 1 ======
+    function b1() {
+      const raw = document.getElementById('b1_arr').value;
+      const arr = parseIntArray(raw);
+      if (arr.error) return out('b1_out', `Lỗi: ${arr.error}`, 'err');
+      if (arr.length !== 10) return out('b1_out', `Lỗi: cần đúng 10 phần tử, hiện có ${arr.length}.`, 'err');
+
+      const result = arr.filter(x => x >= 10);
+      out('b1_out',
+        `Mảng: ${fmtArray(arr)}\nCác phần tử ≥ 10: ${fmtArray(result)}\nSố lượng: ${result.length}`,
+        result.length ? 'ok' : 'warn'
+      );
+    }
+
+    // ====== Bài 2 ======
+    function b2() {
+      const raw = document.getElementById('b2_arr').value;
+      const arr = parseIntArray(raw);
+      if (arr.error) return out('b2_out', `Lỗi: ${arr.error}`, 'err');
+      if (arr.length !== 10) return out('b2_out', `Lỗi: cần đúng 10 phần tử, hiện có ${arr.length}.`, 'err');
+
+      const set = new Set(arr);
+      if (set.size !== arr.length) return out('b2_out', `Lỗi: các phần tử phải khác nhau.`, 'err');
+
+      let maxVal = arr[0], maxIdx = 0;
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > maxVal) { maxVal = arr[i]; maxIdx = i; }
+      }
+      const pos1 = maxIdx + 1; // 1-based position
+      out('b2_out',
+        `Mảng: ${fmtArray(arr)}\nSố lớn nhất: ${maxVal}\nVị trí (1-based): ${pos1}\nChỉ số (0-based): ${maxIdx}`,
+        'ok'
+      );
+    }
+
+    // ====== Bài 3 ======
+    function b3() {
+      const raw = document.getElementById('b3_arr').value;
+      const arr = parseIntArray(raw);
+      if (arr.error) return out('b3_out', `Lỗi: ${arr.error}`, 'err');
+      if (arr.length === 0) return out('b3_out', `Lỗi: mảng rỗng.`, 'err');
+
+      const sum = arr.reduce((a, b) => a + b, 0);
+      const avg = sum / arr.length;
+      const result = arr.filter(x => x === avg);
+
+      out('b3_out',
+        `Mảng: ${fmtArray(arr)}\nTrung bình: ${avg}\nPhần tử bằng trung bình: ${fmtArray(result)}\nSố lượng: ${result.length}`,
+        result.length ? 'ok' : 'warn'
+      );
+    }
+
+    // ====== Bài 4 ======
+    function b4() {
+      const raw = document.getElementById('b4_arr').value;
+      const arr = parseIntArray(raw);
+      if (arr.error) return out('b4_out', `Lỗi: ${arr.error}`, 'err');
+      if (arr.length < 2) return out('b4_out', `Lỗi: cần ít nhất 2 phần tử.`, 'err');
+
+      const result = [];
+      const positions = [];
+      for (let i = 1; i < arr.length; i++) {
+        if (arr[i] > arr[i - 1]) {
+          result.push(arr[i]);
+          positions.push(i + 1); // 1-based
+        }
+      }
+      out('b4_out',
+        `Mảng: ${fmtArray(arr)}\nCác phần tử > phần tử liền trước: ${fmtArray(result)}\nVị trí (1-based): ${fmtArray(positions)}\nSố lượng: ${result.length}`,
+        result.length ? 'ok' : 'warn'
+      );
+    }
+
+    // ====== Bài 5 ======
+    function b5() {
+      const raw = document.getElementById('b5_arr').value;
+      const arr = parseIntArray(raw);
+      if (arr.error) return out('b5_out', `Lỗi: ${arr.error}`, 'err');
+      if (arr.length === 0) return out('b5_out', `Lỗi: mảng rỗng.`, 'err');
+
+      const sorted = [...arr].sort((a, b) => a - b);
+      out('b5_out',
+        `Mảng gốc: ${fmtArray(arr)}\nMảng sau sắp xếp tăng dần: ${fmtArray(sorted)}`,
+        'ok'
+      );
+    }
+
+    // ====== Bài 6 ======
+    function b6() {
+      const raw = document.getElementById('b6_arr').value;
+      const arr = parseIntArray(raw);
+      if (arr.error) return out('b6_out', `Lỗi: ${arr.error}`, 'err');
+      if (arr.length === 0) return out('b6_out', `Lỗi: mảng rỗng.`, 'err');
+
+      const xField = document.getElementById('b6_x').value;
+      if (!/^[-+]?\d+$/.test(xField)) return out('b6_out', `Lỗi: cần nhập số nguyên cần tìm.`, 'err');
+      const x = Number(xField);
+
+      const positions = [];
+      arr.forEach((v, i) => { if (v === x) positions.push(i + 1); });
+      const exists = positions.length > 0;
+
+      out('b6_out',
+        `Mảng: ${fmtArray(arr)}\nSố cần tìm: ${x}\nKết quả: ${exists ? 'Có' : 'Không'}\n` +
+        (exists ? `Vị trí (1-based): ${fmtArray(positions)}\nSố lần xuất hiện: ${positions.length}` : ''),
+        exists ? 'ok' : 'warn'
+      );
+    }
+
+    // ====== Bài 7 ======
+    function b7() {
+      const raw = document.getElementById('b7_arr').value;
+      const arr = parseIntArray(raw);
+      if (arr.error) return out('b7_out', `Lỗi: ${arr.error}`, 'err');
+      if (arr.length === 0) return out('b7_out', `Lỗi: mảng rỗng.`, 'err');
+
+      const xField = document.getElementById('b7_x').value;
+      if (!/^[-+]?\d+$/.test(xField)) return out('b7_out', `Lỗi: cần nhập số nguyên cần xóa.`, 'err');
+      const x = Number(xField);
+
+      const filtered = arr.filter(v => v !== x);
+      const removed = arr.length - filtered.length;
+
+      out('b7_out',
+        `Mảng gốc: ${fmtArray(arr)}\nSố cần xóa: ${x}\n` +
+        (removed > 0
+          ? `Đã xóa ${removed} phần tử.\nMảng sau khi xóa: ${fmtArray(filtered)}`
+          : `Không có phần tử nào bằng ${x}. Mảng giữ nguyên: ${fmtArray(arr)}`),
+        removed > 0 ? 'ok' : 'warn'
+      );
+    }
+
+    // ====== Bài 8 ======
+    let b8_arr = [];
+    const B8_CAPACITY = 30;
+
+    function b8_init() {
+      // Tạo mảng 20 phần tử mẫu (có thể thay đổi tùy ý).
+      b8_arr = Array.from({ length: 20 }, (_, i) => i + 1); // [1..20]
+      document.getElementById('b8_status').textContent =
+        `Đã khởi tạo mảng 20 phần tử. Kích thước: ${b8_arr.length}/${B8_CAPACITY}.`;
+      render_b8();
+    }
+
+    function render_b8() {
+      out('b8_out', `Mảng hiện tại: ${fmtArray(b8_arr)}\nKích thước: ${b8_arr.length}/${B8_CAPACITY}`, 'ok');
+    }
+
+    function b8_insert() {
+      if (!Array.isArray(b8_arr) || b8_arr.length === 0) {
+        return out('b8_out', `Vui lòng nhấn "Khởi tạo mảng 20 phần tử" trước.`, 'warn');
+      }
+      if (b8_arr.length >= B8_CAPACITY) {
+        return out('b8_out', `Không thể chèn: mảng đã đầy (${b8_arr.length}/${B8_CAPACITY}).`, 'err');
+      }
+
+      const xField = document.getElementById('b8_x').value;
+      if (!/^[-+]?\d+$/.test(xField)) return out('b8_out', `Lỗi: cần nhập số nguyên để chèn.`, 'err');
+      const x = Number(xField);
+
+      const posField = document.getElementById('b8_pos').value.trim();
+      if (posField === '') {
+        // Chèn cuối mảng
+        b8_arr.push(x);
+        render_b8();
+        return;
+      }
+
+      if (!/^\d+$/.test(posField)) return out('b8_out', `Lỗi: vị trí chèn phải là số nguyên không âm (0-based).`, 'err');
+      const pos = Number(posField);
+      if (pos < 0 || pos > b8_arr.length) {
+        return out('b8_out', `Lỗi: vị trí hợp lệ là từ 0 đến ${b8_arr.length}.`, 'err');
+      }
+
+      b8_arr.splice(pos, 0, x);
+      render_b8();
+    }
+
+    // Khởi tạo sẵn cho tiện thử nhanh:
+    // b8_init();
+  </script>
+</body>
+</html>

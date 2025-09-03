@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 17 - Bài tập 6</title>
+    <style>
+        #calculator {
+            width: 200px;
+            margin: 0 auto;
+        }
+
+        #display {
+            width: 100%;
+            height: 40px;
+            text-align: right;
+            font-size: 24px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        button {
+            padding: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="calculator">
+  <input type="text" id="display" readonly>
+  <div class="buttons">
+    <button>7</button>
+    <button>8</button>
+    <button>9</button>
+    <button>/</button>
+
+    <button>4</button>
+    <button>5</button>
+    <button>6</button>
+    <button>*</button>
+
+    <button>1</button>
+    <button>2</button>
+    <button>3</button>
+    <button>-</button>
+
+    <button>0</button>
+    <button>+</button>
+    <button>=</button>
+    <button>C</button>
+  </div>
+</div>
+<script src="./bt6 ss17.js"></script>
+</body>
+</html>

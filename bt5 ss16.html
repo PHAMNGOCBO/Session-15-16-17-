@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Session 16 - Bài tập 5</title>
+</head>
+
+<body>
+    <script>
+        // Step 1: Get input from the user
+let input = prompt("Nhập một chuỗi để kiểm tra:");
+
+// Step 2: Define the function
+function isPalindrome(str) {
+  // Normalize: lowercase + remove spaces
+  let cleaned = str.toLowerCase().replace(/\s+/g, "");
+  
+  // Reverse the string
+  let reversed = cleaned.split("").reverse().join("");
+  
+  // Compare
+  return cleaned === reversed;
+}
+
+// Step 3: Call the function and store the result
+let result = isPalindrome(input);
+
+// Step 4: Show the result
+if (result) {
+  alert("Chuỗi này là palindrome!");
+} else {
+  alert("Chuỗi này không phải là palindrome.");
+}
+
+    </script>
+</body>
+
+</html>

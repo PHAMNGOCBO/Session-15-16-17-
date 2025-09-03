@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài tập mảng 1 và 2 chiều</title>
+</head>
+
+<body>
+    <h1>Bài tập mảng 1 và 2 chiều</h1>
+    <section id="b1">
+        <h2>Bài 1 — Mảng 1 chiều</h2>
+    </section>
+    <section id="b2">
+        <h2>Bài 2 — Mảng 2 chiều</h2>
+    </section>
+    <section id="b3">
+        <h2>Bài 3 — Mảng 2 chiều</h2>
+    </section>
+    <section id="b4">
+        <h2>Bài 4 — Mảng 2 chiều</h2>
+    </section>
+    <button onclick="b1()">Chạy Bài 1</button>
+    <button onclick="b2()">Chạy Bài 2</button>
+    <button onclick="b3()">Chạy Bài 3</button>
+    <button onclick="b4()">Chạy Bài 4</button>
+    <script>
+        // =====Bài 1=====
+        function b1() {
+            let arr1 = ['c', 's', 'c', '2', '6', '1'];
+            let reversed = arr1.reverse().join("");
+            console.log("Kết quả đảo ngược:", reversed);
+        }
+        // ====Bài 2=====
+        function b2() {
+            let arr2 = ['a', '1', 'b', '2', 'c', '3', 'x', 'y'];
+            let count = 0;
+
+            for (let char of arr2) {
+                if (!isNaN(char) && char !== ' ') {
+                    count++;
+                }
+            }
+
+            console.log("Số ký tự số trong mảng:", count);
+        }
+        // =====Bài 3=====
+        function b3() {
+            let str = "ab12c3d45";
+            let countDigits = 0;
+
+            for (let ch of str) {
+                if (!isNaN(ch) && ch !== ' ') {
+                    countDigits++;
+                }
+            }
+
+            console.log("Số ký tự số trong chuỗi:", countDigits);
+        }
+        // =====Bài 4=====
+        function b4() {
+            let str1 = "HelloWorld";
+            let str2 = "HelloWorld";
+
+            if (str1 === str2) {
+                console.log("Hai chuỗi giống nhau");
+            } else {
+                console.log("Hai chuỗi KHÁC nhau");
+            }
+
+        }
+    </script>
+</body>
+
+</html>
